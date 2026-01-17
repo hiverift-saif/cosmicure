@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  /* Updated to your specific Green and complementary tones */
+  --color-brand-primary: #65d383;
+  --color-brand-dark: #1a2e26; /* Deep forest-charcoal for better text contrast */
+  --color-brand-light: #f4fcf7; /* Very light mint tint for backgrounds */
+
+  --font-sans: "Inter", "Roboto", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-brand-primary: #65d383;
+  --color-brand-dark: #1e2939; /* Aapka naya dark color */
+  --color-brand-light: #f4fcf7;
+}
