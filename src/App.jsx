@@ -74,6 +74,9 @@ import OralCancer from './components/Oncology/OralCancer';
 import Uro from './components/Uro'; 
 import ConsultationForm from './components/ConsultationModal';
 import AboutUs from './components/AboutUs';
+import BreastReduction from './components/Cosmetic/Breastreduction';
+import CystRemoval from './components/Cosmetic/Cystremoval';
+import Abdominoplasty from './components/Cosmetic/Abdominoplasty';
 
 
 const App = () => {
@@ -95,7 +98,10 @@ const App = () => {
           <Route path="/treatment/facelift" element={<Facelift />} />
           <Route path="/treatment/liposuction" element={<Liposuction />} />
           <Route path="/treatment/rhinoplasty" element={<Rhinoplasty />} />
-
+          <Route path="/treatment/breast-reduction" element={<BreastReduction />} />
+          <Route path="/treatment/cyst-removal-surgery" element={<CystRemoval />} />
+          <Route path="/treatment/abdominoplasty" element={<Abdominoplasty />} />
+          
           {/* PROCTOLOGY ROUTES */}
           <Route path="/treatment/piles" element={<Piles />} />
           <Route path="/treatment/anal-fissure" element={<AnalFissure />} />

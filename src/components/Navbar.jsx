@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import logo from '../assets/logo.png';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,17 +35,17 @@ const Navbar = () => {
   }, []);
 
   const menuItems = [
-    { title: "Cosmetic", items: ["Breast Implant", "Blepharoplasty", "Gynecomastia", "Hair Transplant", "Facelift", "Liposuction", "Rhinoplasty"] },
-    { title: "Proctology", items: ["Piles", "Anal Fissure", "Anal Fistula", "Pilonidal Sinus", "Rectal Prolapse"] },
-    { title: "Laparoscopy", items: ["Lap Chole", "Hernia Surgery", "Lipoma"] },
-    { title: "Gynaecology", items: ["LAVH", "Normal Delivery", "C Section"] },
-    { title: "ENT", items: ["Cochlear Implant", "Septoplasty", "Tympanoplasty", "FESS"] },
-    { title: "Urology", items: ["Kidney Stone Treatment", "Cystoscopy", "Prostate Surgery"] },
-    { title: "Orthopedics", items: ["Total Knee Replacement", "Total Hip Replacement", "ACL Reconstruction"] },
-    { title: "Weight Loss", items: ["Bariatric Surgery", "Spatz Intragastric Balloon"] },
-    { title: "Fertility", items: ["IVF Treatment", "IUI Treatment", "Female Infertility", "Male Infertility", "Egg Freezing", "Embryo Transfer"] },
-    { title: "Neuro & Spine", items: ["Spine Surgery", "Spine Injections", "Block Injections"] },
-    { title: "Oncology", items: ["Breast Cancer", "Cervical Cancer", "Oral Cancer"] },
+    { title: "Cosmetic", items: [ "Cyst removal surgery", "Breast Implant", "Breast reduction","Hair Transplant","Abdominoplasty" ,"Lipoma","Blepharoplasty", "Gynecomastia",  "Facelift", "Liposuction", "Rhinoplasty"] },
+    { title: "Proctology", items: ["Rectal Prolapse","Piles", "Anal Fissure", "Anal Fistula", "Pilonidal Sinus", ] },
+    { title: "Laparoscopy", items: ["Hernia Surgery","Lap Chole",  ] },
+    { title: "Gynaecology", items: ["Normal Delivery","LAVH",  "C Section"] },
+    { title: "ENT", items: ["Cochlear Implant","Tympanoplasty",  "FESS","Septoplasty", ] },
+    { title: "Urology", items: [ "Prostate Surgery","Kidney Stone Treatment", "Cystoscopy",] },
+    { title: "Orthopedics", items: ["ACL Reconstruction","Total Knee Replacement", "Total Hip Replacement", ] },
+    { title: "Weight Loss", items: ["Spatz Intragastric Balloon","Bariatric Surgery", ] },
+    { title: "Fertility", items: [ "Male Infertility","IVF Treatment", "IUI Treatment","Embryo Transfer", "Female Infertility", "Egg Freezing", ] },
+    { title: "Neuro & Spine", items: ["Spine Surgery", "Block Injections", "Spine Injections",] },
+    { title: "Oncology", items: ["Breast Cancer", "Oral Cancer", "Cervical Cancer",] },
     { title: "Urogynaecology", items: [] } ,
     
   ];
@@ -53,14 +54,14 @@ const Navbar = () => {
     <header className="w-full z-[100] sticky top-0 shadow-lg font-sans bg-white border-b-2 border-gray-50" ref={navRef}>
       
       {/* --- MAIN TOP HEADER --- */}
-      <div className="max-w-[1536px] mx-auto px-4 md:px-10 py-3 flex items-center justify-between gap-4">
+      <div className="max-w-[1536px] mx-auto px-4 md:px-10  flex items-center justify-between gap-4">
         
         {/* Logo */}
         <Link to="/" className="flex-shrink-0 transition-transform hover:scale-105" onClick={() => { setActiveDropdown(null); setIsOpen(false); }}>
           <img 
-            src="https://cosmocurehealth.com/assets/53841a27001811ea834fcd097cd9fa688cd9aedc-B2JMWLHk.png" 
+            src={logo}
             alt="CosmoCure Logo" 
-            className="h-10 md:h-20 w-auto object-contain"
+            className="w-20 md:w-30 h-auto object-contain"
           />
         </Link>
 
