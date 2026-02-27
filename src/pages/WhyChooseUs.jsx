@@ -17,38 +17,38 @@ const WhyChooseUs = () => {
   const darkNavy = "#1e3a61";
   const lightBg = "#f8fcfc";
 
-  const reasons = [
-    {
-      title: "Standardised Healthcare",
-      text: "We provide standardised healthcare facilities across hospitals, ensuring patients receive consistent, high-quality care by implementing uniform clinical protocols.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon1.png"
-    },
-    {
-      title: "Holistic Post-Treatment",
-      text: "Care doesn’t stop after the procedure. We provide comprehensive post-treatment support, including follow-up consultations and personalised recovery plans.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon2.png"
-    },
-    {
-      title: "Transparent Costs",
-      text: "Healthcare should be unbiased. We partner directly with hospitals and insurance providers, cutting out middlemen to provide fair pricing for everyone.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon3.png"
-    },
-    {
-      title: "Expert Medical Care",
-      text: "Ensuring patients receive consistent, high-quality care by implementing uniform clinical protocols and integrating advanced technology.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon4.png"
-    },
-    {
-      title: "Assisted Journey",
-      text: "Dedicated coordinators assist throughout the care process, from paperwork to hospital admissions and safe transportation.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon5.png"
-    },
-    {
-      title: "International Care",
-      text: "International patients access world-class treatment in India with complete transparency and the same fair pricing as Indian nationals.",
-      icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/international.png"
-    }
-  ];
+const reasons = [
+  {
+    title: "Standardised Healthcare",
+    text: "We ensure consistent and reliable healthcare services across all partnered hospitals by following standardized clinical protocols and quality care practices.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon1.png"
+  },
+  {
+    title: "Holistic Post-Treatment",
+    text: "Our care continues even after treatment, with complete post-recovery support including follow-ups, guidance, and personalized rehabilitation plans.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon2.png"
+  },
+  {
+    title: "Transparent Costs",
+    text: "We maintain full pricing transparency by working directly with hospitals and providers, ensuring fair, clear, and unbiased healthcare costs.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon3.png"
+  },
+  {
+    title: "Expert Medical Care",
+    text: "Our network includes experienced medical professionals using advanced technology to deliver high-quality treatment and trusted healthcare outcomes.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon4.png"
+  },
+  {
+    title: "Assisted Journey",
+    text: "From initial consultation to hospital admission and travel assistance, our dedicated coordinators guide you smoothly through every step of your healthcare journey.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/why-icon5.png"
+  },
+  {
+    title: "International Care",
+    text: "We support international patients with seamless access to top-quality healthcare in India, ensuring transparency, comfort, and equal pricing standards.",
+    icon: "https://tahglobalhealthcare.com/wp-content/uploads/2024/12/international.png"
+  }
+];
 
   return (
     <section className="relative w-full py-16 md:py-24 overflow-hidden" style={{ backgroundColor: darkNavy }}>
@@ -58,13 +58,13 @@ const WhyChooseUs = () => {
         style={{ backgroundImage: `url('https://tahglobalhealthcare.com/wp-content/uploads/2024/12/wave-shape.png')` }}
       ></div>
 
-      <div className="max-w-[1750px] mx-auto px-4 md:px-10 relative z-10">
+      <div className="max-w-[1900px] mx-auto px-4 md:px-10 relative z-10">
         
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none mb-4">
-              Why <span style={{ color: brandTeal }}>CosmoCure?</span>
+            <h2 className="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter leading-none mb-4">
+              Why <span style={{ color: brandTeal }}>Cosmo Cure Health ?</span>
             </h2>
             <p className="text-white/70 text-lg md:text-xl font-bold uppercase tracking-wide">
               We don’t just care for your health. <span style={{ color: brandTeal }}>We care for you!</span>
@@ -129,7 +129,7 @@ const WhyChooseUs = () => {
         </div>
 
         {/* Bottom CTA Button */}
-        <div className="mt-12 text-center">
+        {/* <div className="mt-12 text-center">
           <button 
             onClick={openModal}
            className="
@@ -147,7 +147,11 @@ const WhyChooseUs = () => {
             <span>Book Your Free Consultation</span>
             <ArrowRightCircle className="w-6 h-6" />
           </button>
-        </div>
+        </div> */}
+
+
+
+
       </div>
     </section>
   );

@@ -1,69 +1,57 @@
 import React from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Autoplay, Pagination } from 'swiper/modules';
-import { ArrowLeft, ArrowRight, ArrowRightCircle, BookOpen } from 'lucide-react';
+import { Navigation, Autoplay } from 'swiper/modules';
+import { ArrowLeft, ArrowRight, BookOpen } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 // Swiper styles
 import 'swiper/css';
 import 'swiper/css/navigation';
-import 'swiper/css/pagination';
 
 const BlogCarousel = () => {
-  // Brand Colors
   const brandTeal = "#04ac9a";
   const darkNavy = "#1e3a61";
   const lightBg = "#f8fcfc";
 
+  // Data matching your blogsData structure
   const blogs = [
     {
+      id: 1,
       title: "Why Belly Fat Is Hard to Lose and When Liposuction Works Best",
-      excerpt: "Belly fat is one of the most frustrating areas to slim down. People today choose medical intervention...",
-      img: "https://i.pinimg.com/736x/42/d7/60/42d7602a3e5b208e4862e46e595b5467.jpg",
-      link: "#"
+      date: "January 2, 2026",
+      img: "https://i.pinimg.com/1200x/8f/79/16/8f79167772e16e308de7448ba3ca58f9.jpg",
     },
     {
+      id: 2,
       title: "How Smog Is Accelerating Skin Ageing: Expert Insight",
-      excerpt: "Smog is more than just an environmental concern. It silently damages the skin barrier leading to...",
-      img: "https://i.pinimg.com/1200x/17/22/47/172247d4c13c26e68276c5ad7bbdcc31.jpg",
-      link: "#"
+      date: "December 30, 2025",
+      img: "https://i.pinimg.com/736x/9a/b2/71/9ab271c433a95f84fc0c658e537cb66d.jpg",
     },
     {
+      id: 3,
       title: "Can Diabetes Cause Hair Thinning? The Link Explained",
-      excerpt: "Hair thinning can feel alarming. Over time, some adults notice less hair density due to hormonal...",
-      img: "https://i.pinimg.com/736x/43/8b/14/438b14954eda8f7cced7493a49a960c7.jpg",
-      link: "#"
+      date: "December 24, 2025",
+      img: "https://i.pinimg.com/736x/43/fd/2b/43fd2bf96cdb93b819cae217353c57ea.jpg",
     },
     {
+      id: 4,
       title: "Why Men Need a Different Skincare Routine",
-      excerpt: "Many men believe skincare is only for women. However, healthy skin matters for everyone...",
-      img: "https://i.pinimg.com/736x/b3/16/1c/b3161cf0edc0d38c44259466f82a0dfb.jpg",
-      link: "#"
-    },
-    {
-      title: "Post-Pregnancy Transformation: Mommy Makeover",
-      excerpt: "Regaining your pre-pregnancy body can be a challenge. Learn about safe procedures that help restore...",
-      img: "https://i.pinimg.com/736x/36/3a/1d/363a1d03ca1642701086a006b9b767aa.jpg",
-      link: "#"
-    },
-    {
-      title: "The Future of Minimally Invasive Spine Surgery",
-      excerpt: "Back pain shouldn't stop your life. Discover how advanced laser and laparoscopic techniques are making...",
-      img: "https://i.pinimg.com/736x/e8/2c/94/e82c94e396b877fe28f1e8d5d694d4e1.jpg",
-      link: "#"
+      date: "December 18, 2025",
+      img: "https://tahglobalhealthcare.com/wp-content/uploads/2026/01/Men-Skincare-Routine.jpg",
     }
   ];
 
   return (
-    <section className="w-full py-16 md:py-24 overflow-hidden" style={{ backgroundColor: lightBg }}>
-      <div className="max-w-[1750px] mx-auto px-4 md:px-10">
+    <section className="w-full md:py-20 overflow-hidden" style={{ backgroundColor: lightBg }}>
+      <div className="max-w-[1850px] mx-auto px-4 md:px-10">
         
-        {/* Header Section with Integrated Navigation */}
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gray-100 shadow-sm">
                <BookOpen size={14} style={{ color: brandTeal }} />
                <span className="text-[11px] font-black uppercase tracking-[0.2em] text-gray-400">
-                Medical Knowledge Hub
+                  CosmoCure Knowledge Hub
               </span>
             </div>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-none" style={{ color: darkNavy }}>
@@ -71,9 +59,9 @@ const BlogCarousel = () => {
             </h2>
           </div>
 
-          {/* Premium Navigation Arrows */}
+          {/* Navigation Arrows */}
           <div className="flex gap-3">
-            <button className="blog-prev w-14 h-14 rounded-2xl border-2 flex items-center justify-center transition-all shadow-lg active:scale-90"
+            <button className="blog-prev w-14 h-14 rounded-2xl border-2 flex items-center justify-center transition-all hover:bg-[#1e3a61] hover:text-white active:scale-90"
                     style={{ borderColor: darkNavy, color: darkNavy }}>
               <ArrowLeft size={24} />
             </button>
@@ -84,72 +72,58 @@ const BlogCarousel = () => {
           </div>
         </div>
 
-        {/* Swiper Carousel */}
-        <div className="relative">
-          <Swiper
-            modules={[Navigation, Autoplay, Pagination]}
-            spaceBetween={20}
-            slidesPerView={1.2}
-            loop={true}
-            autoplay={{ delay: 5000, disableOnInteraction: false }}
-            navigation={{
-              nextEl: '.blog-next',
-              prevEl: '.blog-prev',
-            }}
-            breakpoints={{
-              640: { slidesPerView: 2, spaceBetween: 20 },
-              1024: { slidesPerView: 3, spaceBetween: 25 },
-              1440: { slidesPerView: 4, spaceBetween: 25 }, // Default 4 cards for wide screens
-            }}
-            className="!pb-10"
-          >
-            {blogs.map((blog, index) => (
-              <SwiperSlide key={index} className="h-auto">
-                <div className="bg-white rounded-[2.5rem] overflow-hidden shadow-xl border border-gray-50 group h-full flex flex-col transition-all duration-500 hover:shadow-2xl hover:-translate-y-3">
-                  
-                  {/* Image Container */}
-                  <div className="relative overflow-hidden h-64">
-                    <img 
-                      src={blog.img} 
-                      alt={blog.title} 
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div 
-                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
-                      style={{ backgroundColor: `${darkNavy}CC` }}
-                    >
-                      <ArrowRightCircle size={48} className="text-white transform -rotate-45 group-hover:rotate-0 transition-transform duration-500" />
-                    </div>
-                  </div>
+        {/* --- THE SLIDER WITH POST CARDS --- */}
+        <Swiper
+          modules={[Navigation, Autoplay]}
+          spaceBetween={25}
+          slidesPerView={1.2}
+          loop={true}
+          autoplay={{ delay: 4000 }}
+          navigation={{
+            nextEl: '.blog-next',
+            prevEl: '.blog-prev',
+          }}
+          breakpoints={{
+            640: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+            1440: { slidesPerView: 3.5 }, // Shows a peek of the next card
+          }}
+        >
+          {blogs.map((blog) => (
+            <SwiperSlide key={blog.id}>
+              {/* --- EXACT REPLICA OF YOUR BLOG CARD DESIGN --- */}
+              <Link to={`/blog/${blog.id}`} className="block group relative bg-white rounded-[2.5rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+                
+                {/* Image Wrap */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img 
+                    src={blog.img} 
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                    alt={blog.title}
+                  />
+                  {/* Overlay on Hover */}
+                  <div className="absolute inset-0 bg-[#1e3a61]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                </div>
 
-                  {/* Content Container */}
-                  <div className="p-8 space-y-4 flex-grow flex flex-col">
-                    <h3 
-                      className="text-xl font-black uppercase leading-tight tracking-tight line-clamp-2 transition-colors duration-300"
-                      style={{ color: darkNavy }}
-                    >
-                      {blog.title}
-                    </h3>
-                    <p className="text-gray-500 text-sm leading-relaxed line-clamp-3 font-medium">
-                      {blog.excerpt}
-                    </p>
-                    
-                    {/* Interaction - Text link instead of bulky button */}
-                    <div className="pt-6 mt-auto">
-                      <a 
-                        href={blog.link} 
-                        className="inline-flex items-center gap-2 font-black uppercase text-[10px] tracking-[0.2em] transition-all group-hover:gap-4"
-                        style={{ color: brandTeal }}
-                      >
-                        Read Full Story <ArrowRight size={14} />
-                      </a>
-                    </div>
+                {/* Content Overlay / Bottom Info */}
+                <div className="p-8">
+                  <span className="text-[10px] font-black uppercase tracking-widest text-[#04ac9a] mb-3 block">
+                    {blog.date}
+                  </span>
+                  <h3 className="text-xl md:text-2xl font-black uppercase tracking-tighter leading-tight line-clamp-2 transition-colors duration-300 group-hover:text-[#04ac9a]" style={{ color: darkNavy }}>
+                    {blog.title}
+                  </h3>
+                  
+                  {/* Subtle Interaction Indicator */}
+                  <div className="mt-6 flex items-center gap-2 opacity-0 -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-500">
+                    <div className="h-[2px] w-8 bg-[#04ac9a]"></div>
+                    <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: brandTeal }}>Read More</span>
                   </div>
                 </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
+              </Link>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       </div>
     </section>
   );

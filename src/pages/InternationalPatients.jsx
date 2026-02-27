@@ -1,6 +1,7 @@
 import React from 'react';
 import { Globe, Plane, Building2, ShieldCheck, ArrowRight } from 'lucide-react';
 import { useModal } from '../components/ModalContext';
+import heart from '../assets/heart.png';
 
 const InternationalPatients = () => {
   const { openModal } = useModal();
@@ -19,7 +20,7 @@ const InternationalPatients = () => {
     <section className="relative w-full bg-white py-12 lg:py-20 overflow-hidden border-t border-gray-50">
       
       {/* Container: Max-width badha di hai aur padding minimum rakhi hai */}
-      <div className="max-w-[1750px] mx-auto px-4 md:px-10 relative z-10 w-full">
+      <div className="max-w-[1850px] mx-auto px-4 md:px-10 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
           
           {/* 1. LEFT CONTENT: Heading & Specialized Badge */}
@@ -29,14 +30,14 @@ const InternationalPatients = () => {
               <span className="text-[11px] font-black uppercase tracking-widest">Global Medical Tourism</span>
             </div>
 
-            <h3 
-              className="text-3xl md:text-5xl lg:text-6xl font-black leading-[1.1] uppercase tracking-tighter"
-              style={{ color: darkNavy }}
-            >
-              Standardised Healthcare, <br />
-              <span style={{ color: brandTeal }}>Reimagined & Tailored</span> <br />
-              <span className="text-gray-400">For International Patients</span>
-            </h3>
+       <h3 
+  className="text-3xl md:text-5xl lg:text-6xl text-left font-black leading-[1.1] uppercase tracking-tighter"
+  style={{ color: darkNavy }}
+>
+  World-Class Surgery, <br />
+  <span style={{ color: brandTeal }}>Simplified & Transparent</span> <br />
+  <span className="text-gray-400">Global Care, Local Expertise</span>
+</h3>
 
             {/* Support Points instead of Learn More */}
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-4">
@@ -50,24 +51,31 @@ const InternationalPatients = () => {
           </div>
 
           {/* 2. CENTER CONTENT: Description with Quote Style */}
-          <div className="lg:col-span-4 text-center lg:text-left border-l-0 lg:border-l-4 lg:pl-10" style={{ borderLeftColor: `${brandTeal}33` }}>
-            <div className="space-y-6">
-              <p className="text-gray-600 text-lg md:text-xl leading-relaxed font-bold italic">
-                "CosmoCure Healthcare supports international patients seeking treatment in India by offering complete assistance with hospital selection, specialist consultations, and travel arrangements."
-              </p>
-              <p className="text-gray-500 text-base md:text-lg leading-relaxed font-medium">
-                We ensure world-class medical care, personalized services, and compassionate support, making your treatment journey in India safe, affordable, and stress-free.
-              </p>
-              
-              <button 
-                onClick={openModal}
-                className="flex items-center gap-3 font-black uppercase text-sm tracking-widest transition-all hover:gap-5"
-                style={{ color: brandTeal }}
-              >
-                Plan Your Medical Trip <ArrowRight size={20} />
-              </button>
-            </div>
-          </div>
+        {/* 2. CENTER CONTENT: Description with Premium Concierge Tone */}
+<div className="lg:col-span-4 text-center lg:text-left border-l-0 lg:border-l-4 lg:pl-10" style={{ borderLeftColor: `${brandTeal}33` }}>
+  <div className="space-y-6">
+    <p className="text-gray-600 text-lg md:text-xl leading-relaxed font-black italic uppercase tracking-tight text-left">
+      "Your Gateway to Elite Medical Care in India. We don’t just facilitate treatment; we manage your entire recovery journey with global excellence."
+    </p>
+    
+    <div className="space-y-4 text-gray-500 text-base md:text-lg leading-relaxed font-medium text-left">
+      <p>
+        At <span className="font-black" style={{ color: darkNavy }}>CosmoCure</span>, we specialize in providing international patients with <b>end-to-end medical concierge services</b>—from priority surgical appointments and Visa invitation assistance to luxury recovery stays.
+      </p>
+      <p>
+        Experience a seamless blend of cutting-edge technology, veteran specialists, and personalized hospitality that makes India your preferred destination for affordable healing.
+      </p>
+    </div>
+    
+    {/* <button 
+      onClick={openModal}
+      className="flex items-center gap-3 font-black uppercase text-sm tracking-widest transition-all hover:gap-5 group"
+      style={{ color: brandTeal }}
+    >
+      Request International Concierge <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+    </button> */}
+  </div>
+</div>
 
           {/* 3. RIGHT IMAGE: Scaled for Wide Screen */}
           <div className="lg:col-span-3 flex justify-center lg:justify-end">
@@ -79,7 +87,7 @@ const InternationalPatients = () => {
               ></div>
               
               <img 
-                src="https://tahglobalhealthcare.com/wp-content/uploads/2024/12/about-right.png" 
+                src={heart}
                 alt="International Patient Care" 
                 className="w-full h-auto max-w-[350px] md:max-w-[450px] object-contain drop-shadow-2xl transition-all duration-700 group-hover:scale-105 group-hover:rotate-2" 
               />

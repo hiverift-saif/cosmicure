@@ -1,6 +1,7 @@
 import React from 'react';
 import { Target, Eye, Users } from 'lucide-react';
 import men from "../assets/men.JPG"
+import our from '../assets/our.jpg';
 
 const AboutUs = () => {
   const brandColor = "#04ac9a";
@@ -46,17 +47,55 @@ const AboutUs = () => {
                 Established Excellence
               </span>
               <h1 className="text-4xl lg:text-7xl font-extrabold mb-4 lg:mb-6 leading-tight">
-                About <span style={{ color: brandColor }}>CosmoCure Health</span>
+                About <span style={{ color: brandColor }}>Cosmo Cure Health</span>
               </h1>
-              <p className="text-gray-600 text-lg lg:text-xl leading-relaxed max-w-lg mb-4 lg:mb-8">
-                Revolutionizing the healthcare landscape by offering standardized, affordable, and high-quality care across the globe.
-              </p>
+<div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 text-left">
+  {/* Feature 1 */}
+  <div className="space-y-3">
+    <h4 className="text-xl font-black uppercase tracking-tight" style={{ color: "#1e3a61" }}>
+      Global Excellence
+    </h4>
+    <p className="text-gray-500 text-sm leading-relaxed">
+      We implement the same rigorous benchmarks of quality and safety found in the world’s leading medical hubs across all our partner facilities.
+    </p>
+  </div>
+
+  {/* Feature 2 */}
+  <div className="space-y-3">
+    <h4 className="text-xl font-black uppercase tracking-tight" style={{ color: "#1e3a61" }}>
+      Fair & Transparent
+    </h4>
+    <p className="text-gray-500 text-sm leading-relaxed">
+      By optimizing hospital operations, we offer premium healthcare at prices that are fair, transparent, and manageable for every family.
+    </p>
+  </div>
+
+  {/* Feature 3 */}
+  <div className="space-y-3">
+    <h4 className="text-xl font-black uppercase tracking-tight" style={{ color: "#1e3a61" }}>
+      Precision Diagnosis
+    </h4>
+    <p className="text-gray-500 text-sm leading-relaxed">
+      Our ecosystem leverages veteran medical expertise for accurate treatment plans, ensuring the right surgery for the right outcome.
+    </p>
+  </div>
+
+  {/* Feature 4 */}
+  <div className="space-y-3">
+    <h4 className="text-xl font-black uppercase tracking-tight" style={{ color: "#1e3a61" }}>
+      End-to-End Support
+    </h4>
+    <p className="text-gray-500 text-sm leading-relaxed">
+      From cashless payments to post-operative recovery, we handhold our patients through every stage of their healing journey.
+    </p>
+  </div>
+</div>
             </div>
             <div className="lg:w-1/2 order-1 lg:order-2">
               <div className="relative group">
                 <div className="absolute -inset-4 bg-[#04ac9a]/10 rounded-[40px] blur-2xl"></div>
                 <img 
-                  src="https://tahglobalhealthcare.com/wp-content/uploads/2024/12/about-banner.jpg" 
+                  src="https://i.pinimg.com/1200x/e5/67/8a/e5678a6985016fed791d18863d698311.jpg" 
                   alt="About Banner" 
                   className="relative rounded-3xl shadow-2xl border-4 lg:border-8 border-white w-full object-cover"
                 />
@@ -67,41 +106,59 @@ const AboutUs = () => {
       </section>
 
       {/* --- SECTION 2: OUR STORY --- */}
-      <section className="py-12 lg:py-24 bg-white">
-        <div className="max-w-[1680px] mx-auto px-6 lg:px-20">
-          <div className="bg-white rounded-3xl lg:rounded-[40px] shadow-lg lg:shadow-sm overflow-hidden border border-[#04ac9a]/10 transition-all duration-500 hover:shadow-xl">
-            <div className="flex flex-col lg:flex-row items-stretch">
-              <div className="lg:w-1/2 relative overflow-hidden h-[300px] lg:h-auto">
-                <img 
-                  src="https://tahglobalhealthcare.com/wp-content/uploads/2024/12/story.jpg" 
-                  className="w-full h-full object-cover" 
-                  alt="Our Story" 
-                />
-                <div className="absolute bottom-4 right-4 lg:bottom-6 lg:right-6 bg-[#04ac9a] text-white px-4 py-2 lg:px-8 lg:py-5 rounded-xl lg:rounded-2xl shadow-lg text-center">
-                  <p className="text-2xl lg:text-4xl font-black">10+</p>
-                  <p className="text-[10px] lg:text-xs font-bold uppercase tracking-widest">Years of Impact</p>
-                </div>
-              </div>
-              <div className="lg:w-1/2 p-6 lg:p-16 text-left flex flex-col justify-center">
-                <h2 className="text-3xl lg:text-5xl font-bold mb-4">
-                  Our <span style={{ color: brandColor }}>Story</span>
-                </h2>
-                <div className="w-16 h-1.5 rounded-full mb-6" style={{ backgroundColor: brandColor }}></div>
-                <p className="text-gray-700 text-base lg:text-lg leading-relaxed mb-4 font-medium">
-                  At <strong>CosmoCure Health</strong>, we are partners in progress, working to improve patient outcomes and streamline hospital efficiency.
-                </p>
-                <p className="text-gray-500 text-base lg:text-lg leading-relaxed">
-                  Formed by specialists in Healthcare Management, Finance, and Technology, we address critical challenges to ensure healthcare is a promise of better health for all.
-                </p>
-              </div>
-            </div>
+<section className="py-12 lg:py-24 bg-white">
+  <div className="max-w-[1880px] mx-auto px-6 lg:px-20">
+    <div className="bg-white rounded-3xl lg:rounded-[40px] shadow-lg lg:shadow-sm overflow-hidden border border-[#04ac9a]/10 transition-all duration-500 hover:shadow-xl">
+      {/* flex-col aur lg:flex-row items-stretch height ko match karega */}
+      <div className="flex flex-col lg:flex-row items-stretch">
+        
+        {/* Image Container: flex-1 ensures it takes equal space and height */}
+        <div className="lg:w-1/2 relative min-h-[400px] lg:min-h-full overflow-hidden">
+          <img 
+            src="https://i.pinimg.com/736x/34/2c/c7/342cc740feca7cc553c51d1c035e1516.jpg" 
+            className="absolute inset-0 w-full h-full object-cover" 
+            alt="Our Story" 
+          />
+        </div>
+
+        {/* Text Content: flex-1 aur padding content ko well-manage rakhega */}
+        <div className="lg:w-1/2 p-8 lg:p-20 text-left flex flex-col justify-center bg-white">
+          <h2 className="text-3xl lg:text-5xl font-bold mb-4">
+            Our <span style={{ color: brandColor }}>Story</span>
+          </h2>
+          <div className="w-16 h-1.5 rounded-full mb-8" style={{ backgroundColor: brandColor }}></div>
+          
+          <div className="space-y-6">
+            <p className="text-gray-700 text-lg lg:text-xl leading-relaxed font-bold italic">
+              "At CosmoCure Health, we are partners in progress, working to improve patient outcomes and streamline hospital efficiency."
+            </p>
+            
+            <p className="text-gray-500 text-base lg:text-lg leading-relaxed">
+              Formed by specialists in Healthcare Management, Finance, and Technology, we address critical challenges to ensure healthcare is a promise of better health for all. Our foundation is built on the belief that premium medical care should not be a privilege, but a basic right accessible to every individual. 
+            </p>
+            
+            <p className="text-gray-500 text-base lg:text-lg leading-relaxed">
+              By integrating advanced data analytics with veteran clinical expertise, we have optimized the entire surgical journey—from the first consultation to the final recovery phase. We work tirelessly to eliminate the complexities of hospital logistics and financial barriers, offering a seamless 'one-stop' ecosystem.
+            </p>
+            
+            <p className="text-gray-500 text-base lg:text-lg leading-relaxed">
+              Whether it's through our cashless assistance, loan support, or our hand-picked network of elite surgeons, every move we make is dedicated to making world-class healthcare more human, transparent, and equitable for the global community.
+            </p>
+
+            <p className="text-gray-500 text-base lg:text-lg leading-relaxed mt-6">
+  Beyond the surgery, we focus on the complete peace of mind for our patients and their families. Our <b>interest-free EMI options</b> and <b>priority insurance desk</b> ensure that financial hurdles never delay critical treatments. By combining this financial flexibility with our <b>stringent quality audits</b>, we guarantee that every hospital in our network maintains the highest standards of hygiene and clinical outcome. We don't just facilitate a medical procedure; we take full responsibility for your health journey, from the first consultation to your final recovery at home.
+</p>
           </div>
         </div>
-      </section>
+
+      </div>
+    </div>
+  </div>
+</section>
 
       {/* --- SECTION 3: MISSION & VISION --- */}
       <section className="py-12 lg:py-24 bg-[#f8fcfc]">
-        <div className="max-w-[1680px] mx-auto px-6 lg:px-20 space-y-12 lg:space-y-16">
+        <div className="max-w-[1880px] mx-auto px-6 lg:px-20 space-y-12 lg:space-y-16">
           {/* Mission */}
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-20 bg-white p-6 lg:p-12 rounded-3xl lg:rounded-[40px] shadow-sm border border-[#04ac9a]/10">
             <div className="lg:w-1/2 text-left">
@@ -109,12 +166,15 @@ const AboutUs = () => {
                 <Target size={28} />
               </div>
               <h3 className="text-3xl lg:text-4xl font-bold mb-4 text-[#1e3a61]">Our <span style={{ color: brandColor }}>Mission</span></h3>
-              <p className="text-gray-600 text-base lg:text-xl leading-relaxed">
-                To standardize and optimize healthcare across small and medium-sized hospitals, making top-tier medical care <b>accessible, affordable, and reliable</b> for everyone through best practices.
-              </p>
+<p className="text-gray-500 text-base lg:text-lg leading-relaxed">
+  Formed by specialists in Healthcare Management, Finance, and Technology, we address critical challenges to ensure healthcare is a promise of better health for all. Our foundation is built on the belief that premium medical care should not be a privilege, but a basic right accessible to every individual. 
+  <br /><br />
+  
+  By integrating advanced data analytics with veteran clinical expertise, we have optimized the entire surgical journey—from the first consultation to the final recovery phase. At CosmoCure Health, we don't just facilitate surgeries; we provide a standardized seal of quality that patients can trust, ensuring world-class healthcare is more human, transparent, and equitable for the global community.
+</p>
             </div>
             <div className="lg:w-1/2 w-full">
-              <img src="https://tahglobalhealthcare.com/wp-content/uploads/2024/12/mission.jpg" className="rounded-2xl shadow-lg w-full h-[250px] lg:h-auto object-cover" alt="Mission" />
+              <img src={our} className="rounded-2xl shadow-lg w-full h-[250px] lg:h-auto object-cover" alt="Mission" />
             </div>
           </div>
 
@@ -125,12 +185,17 @@ const AboutUs = () => {
                 <Eye size={28} />
               </div>
               <h3 className="text-3xl lg:text-4xl font-bold mb-4 text-[#1e3a61]">Our <span style={{ color: brandColor }}>Vision</span></h3>
-              <p className="text-gray-600 text-base lg:text-xl leading-relaxed">
-                To create a world where healthcare is <b>standardized, transparent, and equitable</b>, ensuring that every hospital delivers the same high-quality care and eliminates disparities.
-              </p>
+<p className="text-gray-500 text-base lg:text-lg leading-relaxed">
+  To create a world where healthcare is <b>standardized, transparent, and equitable</b>, ensuring that every hospital delivers the same high-quality care and eliminates disparities. We envision a future where a patient’s location or financial status never dictates the quality of surgical treatment they receive.
+  <br /><br />
+  
+  Our vision is to build a globally recognized network of healthcare excellence that operates on trust and data-driven results. By leveraging smart technology and standardized clinical pathways, we aim to transform local healthcare centers into world-class surgical hubs.
+  <br /><br />
+  We strive to be the gold standard in medical care, where 'CosmoCure Certified' means 100% safety, zero hidden costs, and absolute clinical precision. Ultimately, we seek to redefine the patient experience, making it more compassionate and efficient, so that the promise of health becomes a reality for every community across the globe.
+</p>
             </div>
             <div className="lg:w-1/2 w-full">
-              <img src="https://tahglobalhealthcare.com/wp-content/uploads/2024/12/vision.jpg" className="rounded-2xl shadow-lg w-full h-[250px] lg:h-auto object-cover" alt="Vision" />
+              <img src="https://i.pinimg.com/736x/47/51/12/475112e4e12f7b04e8ab781817f8621d.jpg" className="rounded-2xl shadow-lg w-full h-[250px] lg:h-auto object-cover" alt="Vision" />
             </div>
           </div>
         </div>

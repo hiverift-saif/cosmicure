@@ -77,6 +77,10 @@ import AboutUs from './components/AboutUs';
 import BreastReduction from './components/Cosmetic/Breastreduction';
 import CystRemoval from './components/Cosmetic/Cystremoval';
 import Abdominoplasty from './components/Cosmetic/Abdominoplasty';
+import Blog from './pages/Blog';
+import BlogDetails from './pages/BlogDetails';
+import DoctorGallery from './pages/DoctorGallery';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 
 
 const App = () => {
@@ -158,6 +162,9 @@ const App = () => {
           <Route path="/treatment/oral-cancer" element={<OralCancer />} />
                     <Route path="/ConsultationForm" element={<ConsultationForm />} />
                     <Route path='/AboutUs' element={<AboutUs/>}/>
+<Route path="/blog" element={<Blog />} />
+<Route path="/blog/:id" element={<BlogDetails />} />
+{/* <Route path="/FloatingWhatsApp.jsx" element={<FloatingWhatsAp />} /> */}
 
 
           {/* Special Route */}
@@ -167,7 +174,9 @@ const App = () => {
           <Route path="*" element={<Home />} />
         </Routes>
       </Layout>
+      
       <ConsultationModal /> {/* Yeh har page par globally available rahega */}
+      <FloatingWhatsApp />
       </ModalProvider>
     </div>
   );

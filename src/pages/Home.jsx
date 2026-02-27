@@ -10,6 +10,7 @@ import BlogCarousel from './BlogCarousel';
 import VideoPlaylist from './VideoPlaylist';
 import HospitalNetwork from './HospitalNetwork';
 import SurgeryBanner from './SurgeryBanner';
+import DoctorGallery from './DoctorGallery';
 
 const Home = () => {
   return (
@@ -21,6 +22,8 @@ const Home = () => {
     <SurgerySection/>
     <InternationalPatients/>
     <WhyChooseUs/>
+    <DoctorGallery />
+
     <Testimonials/>
     <TreatmentJourney/>
     <BlogCarousel/>

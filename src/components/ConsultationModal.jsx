@@ -1,11 +1,27 @@
-import React from 'react';
-import { X, User, CheckCircle2 } from 'lucide-react';
-import { useModal } from './ModalContext'; 
+import React, { useState } from 'react';
+import { X, CheckCircle2, ChevronDown } from 'lucide-react';
+import { useModal } from './ModalContext';
 
 const ConsultationModal = () => {
   const { isModalOpen, closeModal } = useModal();
+  const [selectedCategory, setSelectedCategory] = useState("");
+  
+  // Treatment Data
+  const medicalServices = [
+    { title: "Cosmetic", items: ["Cyst removal surgery", "Breast Implant", "Breast reduction", "Hair Transplant", "Abdominoplasty", "Lipoma", "Blepharoplasty", "Gynecomastia", "Facelift", "Liposuction", "Rhinoplasty"] },
+    { title: "Oncology", items: ["Breast Cancer", "Oral Cancer", "Cervical Cancer"] },
+    { title: "Weight Loss", items: ["Spatz Intragastric Balloon", "Bariatric Surgery"] },
+    { title: "Gynaecology", items: ["Normal Delivery", "LAVH", "C Section"] },
+    { title: "Orthopedics", items: ["ACL Reconstruction", "Total Knee Replacement", "Total Hip Replacement"] },
+    { title: "ENT", items: ["Cochlear Implant", "Tympanoplasty", "FESS", "Septoplasty"] },
+    { title: "Fertility", items: ["Male Infertility", "IVF Treatment", "IUI Treatment", "Embryo Transfer", "Female Infertility", "Egg Freezing"] },
+    { title: "Neuro & Spine", items: ["Spine Surgery", "Block Injections", "Spine Injections"] },
+    { title: "Laparoscopy", items: ["Hernia Surgery", "Lap Chole"] },
+    { title: "Urology", items: ["Prostate Surgery", "Kidney Stone Treatment", "Cystoscopy"] },
+    { title: "Proctology", items: ["Rectal Prolapse", "Piles", "Anal Fissure", "Anal Fistula", "Pilonidal Sinus"] },
+    { title: "Urogynaecology", items: ["Pelvic Floor Surgery", "Incontinence Treatment"] }
+  ];
 
-  // Brand Colors
   const brandTeal = "#04ac9a";
   const darkNavy = "#1e3a61";
 
@@ -32,15 +48,15 @@ const ConsultationModal = () => {
 
         <div className="flex flex-col md:flex-row">
           
-          {/* LEFT SIDE: Information (Mobile par hidden hai) */}
-          <div className="hidden md:flex md:w-[40%] p-10 flex-col justify-between" style={{ backgroundColor: "#f8fcfc" }}>
+          {/* LEFT SIDE: Information */}
+          <div className="hidden md:flex md:w-[35%] p-10 flex-col justify-between" style={{ backgroundColor: "#f8fcfc" }}>
             <div className="space-y-8">
                 <h3 className="font-black text-2xl leading-tight uppercase tracking-tighter" style={{ color: darkNavy }}>
                     Healthcare <br /> At Your <span style={{ color: brandTeal }}>Fingertips</span>
                 </h3>
                 
                 <div className="space-y-4">
-                  {['Free Consultation', 'Pick-Up & Drop', 'EMI Options'].map((item) => (
+                  {['Free Consultation', 'Pick-Up & Drop', 'EMI Options', 'Cashless Treatment'].map((item) => (
                     <div key={item} className="flex items-center gap-3">
                       <CheckCircle2 size={18} style={{ color: brandTeal }} />
                       <span className="text-sm font-black text-gray-700 uppercase">{item}</span>
@@ -55,63 +71,102 @@ const ConsultationModal = () => {
             </a>
           </div>
 
-          {/* RIGHT SIDE: Form (Mobile par sirf ye dikhega) */}
-          <div className="w-full md:w-[60%] p-6 md:p-12 bg-white">
+          {/* RIGHT SIDE: Form */}
+          <div className="w-full md:w-[65%] p-6 md:p-10 bg-white">
             <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
               
-              {/* Input Fields with Border */}
-              {[
-                { label: "Full Name", type: "text", placeholder: "Enter your name" },
-                { label: "Phone Number", type: "tel", placeholder: "Enter mobile number" },
-                { label: "Email Address", type: "email", placeholder: "Enter email (optional)" },
-              ].map((field, idx) => (
-                <div key={idx} className="space-y-1.5">
-                  <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>{field.label}</label>
-                  <input 
-                    type={field.type} 
-                    placeholder={field.placeholder}
-                    className="w-full p-4 rounded-xl md:rounded-2xl outline-none font-bold text-sm border-2 transition-all focus:bg-white" 
-                    style={{ 
-                      backgroundColor: "#f9fafb", 
-                      color: darkNavy,
-                      borderColor: "#e5e7eb" // Default Light Border
-                    }}
-                    onFocus={(e) => {
-                      e.target.style.borderColor = brandTeal; // Teal Border on Focus
-                      e.target.style.backgroundColor = "#fff";
-                    }}
-                    onBlur={(e) => {
-                      e.target.style.borderColor = "#e5e7eb";
-                      e.target.style.backgroundColor = "#f9fafb";
-                    }}
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="space-y-1.5">
+                    <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Full Name</label>
+                    <input type="text" placeholder="Enter your name" className="form-input-style" />
                 </div>
-              ))}
+                <div className="space-y-1.5">
+                    <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Phone Number</label>
+                    <input type="tel" placeholder="Enter mobile number" className="form-input-style" />
+                </div>
+              </div>
+
+              {/* TREATMENT CATEGORY SELECT */}
+              <div className="space-y-1.5">
+                <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Select Department</label>
+                <div className="relative">
+                    <select 
+                        className="form-input-style appearance-none"
+                        onChange={(e) => setSelectedCategory(e.target.value)}
+                        value={selectedCategory}
+                    >
+                        <option value="">-- Choose Department --</option>
+                        {medicalServices.map((service, idx) => (
+                            <option key={idx} value={service.title}>{service.title}</option>
+                        ))}
+                    </select>
+                    <ChevronDown size={18} className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400" />
+                </div>
+              </div>
+
+              {/* DYNAMIC TREATMENT SELECT */}
+              {selectedCategory && (
+                <div className="space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Select Treatment</label>
+                    <div className="relative">
+                        <select className="form-input-style appearance-none">
+                            <option value="">-- Select Specific Treatment --</option>
+                            {medicalServices.find(s => s.title === selectedCategory)?.items.map((item, idx) => (
+                                <option key={idx} value={item}>{item}</option>
+                            ))}
+                        </select>
+                        <ChevronDown size={18} className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400" />
+                    </div>
+                </div>
+              )}
 
               <div className="space-y-1.5">
-                <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Your Concern</label>
+                <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Your Message</label>
                 <textarea 
                   placeholder="Tell us about your health concern..." 
-                  rows="3" 
-                  className="w-full p-4 rounded-xl md:rounded-2xl outline-none font-bold text-sm border-2 transition-all focus:bg-white resize-none" 
-                  style={{ backgroundColor: "#f9fafb", color: darkNavy, borderColor: "#e5e7eb" }}
-                  onFocus={(e) => { e.target.style.borderColor = brandTeal; e.target.style.backgroundColor = "#fff"; }}
-                  onBlur={(e) => { e.target.style.borderColor = "#e5e7eb"; e.target.style.backgroundColor = "#f9fafb"; }}
+                  rows="2" 
+                  className="form-input-style resize-none" 
                 />
               </div>
               
-              <button 
-                type="submit" 
-                className="w-full py-4 md:py-5 rounded-2xl font-black uppercase tracking-widest text-lg text-white shadow-xl transition-all mt-4 active:scale-95"
-                style={{ backgroundColor: brandTeal }}
-              >
-                Submit Now
-              </button>
+    <button 
+  type="submit" 
+  className="w-full py-3 md:py-4 rounded-xl md:rounded-2xl font-black uppercase tracking-tight md:tracking-widest text-base md:text-lg text-white shadow-xl transition-all mt-4 active:scale-95 flex items-center justify-center gap-2"
+  style={{ backgroundColor: brandTeal }}
+>
+  Submit Request
+</button>
             </form>
           </div>
 
         </div>
       </div>
+
+      <style jsx>{`
+        .form-input-style {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 1rem;
+            outline: none;
+            font-weight: 700;
+            font-size: 0.875rem;
+            border: 2px solid #e5e7eb;
+            background-color: #f9fafb;
+            color: #1e3a61;
+            transition: all 0.3s;
+        }
+        .form-input-style:focus {
+            border-color: #04ac9a;
+            background-color: #fff;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #04ac9a;
+            border-radius: 10px;
+        }
+      `}</style>
     </div>
   );
 };

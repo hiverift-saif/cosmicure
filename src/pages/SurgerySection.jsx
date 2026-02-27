@@ -31,7 +31,7 @@ const SurgerySection = () => {
   return (
     <section className="w-full bg-white py-16 overflow-hidden">
       {/* Container: max-w-full aur px-0/4 use karke unnecessary space remove kiya */}
-      <div className="max-w-[1700px] mx-auto px-4 md:px-10">
+      <div className="max-w-[1900px] mx-auto px-4 md:px-10">
         <div className="flex flex-col lg:flex-row gap-10 lg:gap-4 items-center">
           
           {/* LEFT: Illustrative Image (Balanced Scale) */}
@@ -39,7 +39,7 @@ const SurgerySection = () => {
             <img 
               src="https://i.pinimg.com/736x/6b/34/bd/6b34bdc9f69663408dcc0421a818de96.jpg" 
               alt="Surgery Illustration" 
-              className="w-full max-w-[550px] h-auto object-contain drop-shadow-2xl rounded-2xl"
+              className="w-full max-w-[650px] h-auto object-contain drop-shadow-2xl rounded-2xl"
             />
           </div>
 
