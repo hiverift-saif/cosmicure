@@ -101,7 +101,8 @@ const socialLinks = [
               <img 
                 src={logo} 
                 alt="CosmoCure Logo" 
-                className="h-20 sm:h-12 md:h-16 lg:h-30 w-auto object-contain transition-all duration-300 transform hover:scale-105"
+                className=" object-contain transition-all duration-300 transform hover:scale-105 bg-white px-1.25 pt-[8px] pb-[9px] rounded-[10px] mt-[14px] w-[210px]"
+                
               />
 <p className="text-gray-300 text-sm md:text-base leading-relaxed font-medium">
   Standardizing global healthcare through world-class surgical solutions. At <b>CosmoCure Health</b>, we connect you with elite specialists and transparent care, ensuring a seamless, safe, and affordable medical journey in India for patients worldwide.

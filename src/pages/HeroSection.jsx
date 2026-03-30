@@ -8,6 +8,12 @@ import { useModal } from '../components/ModalContext';
 const CosmoCureHero = () => {
   const { openModal } = useModal();
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [concern, setConcern] = useState("");
+  const [selectedTreatment, setSelectedTreatment] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
 
   // Treatment Data for Dropdowns
   const medicalServices = [
@@ -24,6 +30,49 @@ const CosmoCureHero = () => {
     { title: "Proctology", items: ["Rectal Prolapse", "Piles", "Anal Fissure", "Anal Fistula", "Pilonidal Sinus"] },
     { title: "Urogynaecology", items: ["Pelvic Floor Surgery", "Incontinence Treatment"] }
   ];
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!name || !phone || !selectedCategory || !selectedTreatment) {
+      setMessage("Please fill all required fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      setMessage("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const response = await fetch('https://cosmocurehealth.com/api/sendmail.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          department: selectedCategory,
+          treatment: selectedTreatment,
+          concern,
+        }),
+      });
+      if (response.ok) {
+        setMessage("Request submitted successfully!");
+        // Reset form
+        setName("");
+        setPhone("");
+        setConcern("");
+        setSelectedCategory("");
+        setSelectedTreatment("");
+      } else {
+        setMessage("Failed to submit request. Please try again.");
+      }
+    } catch (error) {
+      setMessage("An error occurred. Please try again.");
+    }
+    setIsSubmitting(false);
+  };
 
   const brandColor = "#04ac9a"; 
   const darkBlue = "#1e3a61";
@@ -98,13 +147,13 @@ const CosmoCureHero = () => {
                 <div className="w-10 h-1.5 mx-auto mt-1 rounded-full" style={{ backgroundColor: brandColor }}></div>
               </div>
 
-              <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
-                <input type="text" placeholder="Name" className="w-full p-3.5 rounded-2xl font-bold" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} />
-                <input type="tel" placeholder="Phone" className="w-full p-3.5 rounded-2xl font-bold" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} />
+              <form className="space-y-3" onSubmit={handleSubmit}>
+                <input type="text" name="fullName" placeholder="Name" className="w-full p-3.5 rounded-2xl font-bold" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} value={name} onChange={(e) => setName(e.target.value)} />
+                <input type="tel" name="phone" placeholder="Phone" className="w-full p-3.5 rounded-2xl font-bold" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />
                 
                 {/* Department Dropdown */}
                 <div className="relative">
-                  <select 
+                  <select name="department"
                     className="w-full p-3.5 rounded-2xl font-bold appearance-none cursor-pointer" 
                     style={inputStyle}
                     value={selectedCategory}
@@ -123,9 +172,11 @@ const CosmoCureHero = () => {
                 {/* Dynamic Treatment Dropdown */}
                 {selectedCategory && (
                   <div className="relative animate-in fade-in slide-in-from-top-1 duration-300">
-                    <select 
+                    <select name="treatment"
                       className="w-full p-3.5 rounded-2xl font-bold appearance-none cursor-pointer" 
                       style={inputStyle}
+                      value={selectedTreatment}
+                      onChange={(e) => setSelectedTreatment(e.target.value)}
                       onFocus={(e) => e.target.style.borderColor = brandColor}
                       onBlur={(e) => e.target.style.borderColor = "transparent"}
                     >
@@ -138,11 +189,12 @@ const CosmoCureHero = () => {
                   </div>
                 )}
 
-                <textarea placeholder="Your Concern" rows="2" className="w-full p-3.5 rounded-2xl font-bold resize-none" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} />
+                <textarea name="concern" placeholder="Your Concern" rows="2" className="w-full p-3.5 rounded-2xl font-bold resize-none" style={inputStyle} onFocus={(e) => e.target.style.borderColor = brandColor} onBlur={(e) => e.target.style.borderColor = "transparent"} value={concern} onChange={(e) => setConcern(e.target.value)} />
                 
-                <button className="w-full py-4 rounded-2xl font-black text-lg text-white uppercase shadow-xl transition-all active:scale-95 hover:opacity-90" style={{ backgroundColor: brandColor }}>
-                  Submit
+                <button className="w-full py-4 rounded-2xl font-black text-lg text-white uppercase shadow-xl transition-all active:scale-95 hover:opacity-90" style={{ backgroundColor: brandColor }} disabled={isSubmitting}>
+                  {isSubmitting ? "Submitting..." : "Submit"}
                 </button>
+                {message && <p className="text-center mt-4 text-sm font-bold" style={{ color: message.includes("success") ? brandColor : "red" }}>{message}</p>}
               </form>
             </div>
           </div>

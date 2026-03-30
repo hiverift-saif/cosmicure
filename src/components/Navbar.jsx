@@ -65,7 +65,7 @@ const Navbar = () => {
           <img 
             src={logo}
             alt="CosmoCure Logo" 
-            className="w-20 md:w-30 h-auto object-contain"
+            className="w-30 md:w-35 md:h-20 h-20 object-contain"
           />
         </Link>
 

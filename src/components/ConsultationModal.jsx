@@ -5,6 +5,12 @@ import { useModal } from './ModalContext';
 const ConsultationModal = () => {
   const { isModalOpen, closeModal } = useModal();
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [concern, setConcern] = useState("");
+  const [selectedTreatment, setSelectedTreatment] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
   
   // Treatment Data
   const medicalServices = [
@@ -21,6 +27,49 @@ const ConsultationModal = () => {
     { title: "Proctology", items: ["Rectal Prolapse", "Piles", "Anal Fissure", "Anal Fistula", "Pilonidal Sinus"] },
     { title: "Urogynaecology", items: ["Pelvic Floor Surgery", "Incontinence Treatment"] }
   ];
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!name || !phone || !selectedCategory || !selectedTreatment) {
+      setMessage("Please fill all required fields.");
+      return;
+    }
+    if (!/^\d{10}$/.test(phone)) {
+      setMessage("Please enter a valid 10-digit phone number.");
+      return;
+    }
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const response = await fetch('https://cosmocurehealth.com/api/sendmail.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          phone,
+          department: selectedCategory,
+          treatment: selectedTreatment,
+          concern,
+        }),
+      });
+      if (response.ok) {
+        setMessage("Request submitted successfully!");
+        // Reset form
+        setName("");
+        setPhone("");
+        setConcern("");
+        setSelectedCategory("");
+        setSelectedTreatment("");
+      } else {
+        setMessage("Failed to submit request. Please try again.");
+      }
+    } catch (error) {
+      setMessage("An error occurred. Please try again.");
+    }
+    setIsSubmitting(false);
+  };
 
   const brandTeal = "#04ac9a";
   const darkNavy = "#1e3a61";
@@ -73,16 +122,16 @@ const ConsultationModal = () => {
 
           {/* RIGHT SIDE: Form */}
           <div className="w-full md:w-[65%] p-6 md:p-10 bg-white">
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={handleSubmit}>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                     <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Full Name</label>
-                    <input type="text" placeholder="Enter your name" className="form-input-style" />
-                </div>
+                    <input name="fullName" type="text" placeholder="Enter your name" className="form-input-style" value={name} onChange={(e) => setName(e.target.value)} />
+                </div>  
                 <div className="space-y-1.5">
                     <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Phone Number</label>
-                    <input type="tel" placeholder="Enter mobile number" className="form-input-style" />
+                    <input name="phone" type="tel" placeholder="Enter mobile number" className="form-input-style" value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))} />
                 </div>
               </div>
 
@@ -90,7 +139,7 @@ const ConsultationModal = () => {
               <div className="space-y-1.5">
                 <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Select Department</label>
                 <div className="relative">
-                    <select 
+                    <select name="department"
                         className="form-input-style appearance-none"
                         onChange={(e) => setSelectedCategory(e.target.value)}
                         value={selectedCategory}
@@ -109,7 +158,7 @@ const ConsultationModal = () => {
                 <div className="space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-300">
                     <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Select Treatment</label>
                     <div className="relative">
-                        <select className="form-input-style appearance-none">
+                        <select name="treatment" className="form-input-style appearance-none" value={selectedTreatment} onChange={(e) => setSelectedTreatment(e.target.value)}>
                             <option value="">-- Select Specific Treatment --</option>
                             {medicalServices.find(s => s.title === selectedCategory)?.items.map((item, idx) => (
                                 <option key={idx} value={item}>{item}</option>
@@ -123,9 +172,12 @@ const ConsultationModal = () => {
               <div className="space-y-1.5">
                 <label className="text-[11px] font-black uppercase tracking-widest ml-1" style={{ color: darkNavy }}>Your Message</label>
                 <textarea 
+                name="message"
                   placeholder="Tell us about your health concern..." 
                   rows="2" 
-                  className="form-input-style resize-none" 
+                  className="form-input-style resize-none"
+                  value={concern}
+                  onChange={(e) => setConcern(e.target.value)}
                 />
               </div>
               
@@ -133,9 +185,11 @@ const ConsultationModal = () => {
   type="submit" 
   className="w-full py-3 md:py-4 rounded-xl md:rounded-2xl font-black uppercase tracking-tight md:tracking-widest text-base md:text-lg text-white shadow-xl transition-all mt-4 active:scale-95 flex items-center justify-center gap-2"
   style={{ backgroundColor: brandTeal }}
+  disabled={isSubmitting}
 >
-  Submit Request
+  {isSubmitting ? "Submitting..." : "Submit Request"}
 </button>
+            {message && <p className="text-center mt-4 text-sm font-bold" style={{ color: message.includes("success") ? brandTeal : "red" }}>{message}</p>}
             </form>
           </div>
 
